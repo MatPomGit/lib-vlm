@@ -23,3 +23,7 @@ Jedynym właścicielem kodu multimodalnych adapterów będzie `lib-vlm`; osobne 
 ## Status techniczny
 
 W repozytorium działa jedynie szkielet walidacji. Brak instalowalnego pakietu, modeli i runtime. `LICENSE` wymaga wyboru licencji przed dystrybucją. Dokumentacja w `docs/` jest inżynierska; `pages/` pozostaje oddzielnym źródłem ewentualnej witryny, bez automatycznej publikacji.
+
+## Licencja
+
+Kod własny i własna dokumentacja: [Apache-2.0](LICENSE). Modele i materiały zewnętrzne zachowują własne warunki. Licencja nie oznacza zatwierdzonego wydania.
