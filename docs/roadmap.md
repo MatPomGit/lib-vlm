@@ -16,23 +16,16 @@ Zależności między etapami: V1 → V2 → V3 → V4. Przegląd PR i wyniki CI 
 
 ## Najbliższe pakiety prac
 
-**Wersja planu:** 1.0.0 · **Data:** 2026-12-03 · **Priorytet:** P2 (uruchomić po potwierdzeniu odbiorcy lub środowiska)
-**Szacunek:** 3–4 po wyborze odbiorcy PR do odbioru zaplanowanego zakresu. To liczba pakietów pracy, nie procent gotowości ani gwarancja wydania.
+**Wersja planu:** 1.1.0 · **Data:** 2026-12-03 · **Priorytet:** P2 (po potwierdzeniu benchmarku odbiorcy)
 
-### Punkt wyjścia
+### Stan i dowody
 
-Kontrakty i architektura są opisane, lecz nie ma wykonywalnego API ani dostawcy.
+[ARC-XR](https://github.com/MatPomGit/arc-xr/blob/9aafd33d065e755e75a92426c9a3ca64c6e22161/AUTOPILOT_PLAN.md) przewiduje Python/VLM dla P04/P05. AAL-P02 nie potrzebuje VLM do wariantu podstawowego.
 
-Wersja źródłowa zapisana w metadanych: `0.1.0`.
+### Następny pakiet prac
 
-Źródła: [main 46054b67bd](https://github.com/MatPomGit/lib-vlm/commit/46054b67bdce8325b705791020bb319d358491c8) · [README](https://github.com/MatPomGit/lib-vlm/blob/46054b67bdce8325b705791020bb319d358491c8/README.md) · [PROJECT_STATE.yaml](https://github.com/MatPomGit/lib-vlm/blob/46054b67bdce8325b705791020bb319d358491c8/PROJECT_STATE.yaml).
+Jeżeli P04/P05 wystartuje, zacząć od jednego benchmarku obrazu/ROI i śladu dowodowego u odbiorcy. Nie budować ogólnej biblioteki czatu ani dodatkowej orkiestracji jako warunku.
 
-### Kolejność realizacji
+### Kryterium odbioru
 
-1. **Pierwsze zadanie.** Uzgodnić jeden przypadek lokalnego wnioskowania tekstowego. Zaimplementować minimalne typy żądań, odpowiedzi, capabilities i błędów; testy uruchamiać bez modelu.
-2. **Weryfikacja.** Dodać jeden lokalny adapter z kontrolą rozmiaru i czasu odpowiedzi. Porównać test z atrapą i test na jednym modelu, na syntetycznej treści.
-3. **Odbiór i dalszy zakres.** Obraz dopiero po przyjęciu tekstowego przepływu u konsumenta, audio tylko na zamówienie. Bez osobnej orkiestracji, automatycznego routingu i wysyłania danych poza środowisko.
-
-### Kryterium zamknięcia
-
-Pakiet albo minimalny przepływ offline zweryfikowany poza checkoutem, udokumentowane testy na docelowym SHA i jeden opisany przypadek użycia. Walidacja urządzenia wyłącznie tam, gdzie jest wymagana przez zakres. Stabilne wydanie wymaga dodatkowo niezależnej recenzji, licencji, zgodności kontraktu, autoryzacji oraz testu instalacji wydanego artefaktu.
+Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
