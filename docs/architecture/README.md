@@ -9,3 +9,7 @@
 - [ADR-0004](../adr/0004-unified-llm-vlm.md): decyzja o jednym repo dla LLM/VLM.
 
 **Status: PROPOSED / NOT_IMPLEMENTED.** Zmiana kontraktu po uruchomieniu konsumentów wymaga testów i kontroli SemVer.
+
+## MVP 1.0.0
+
+MVP: Python HTTPConnection przekazuje pojedyncze żądanie tylko do lokalnego adaptera HTTP. Czas operacji HTTP i rozmiar danych są ograniczone; adapter nie przechowuje historii.

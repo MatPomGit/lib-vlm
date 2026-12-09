@@ -7,3 +7,7 @@ Po wyborze ekosystemu dokumentuj wszystkie zależności bezpośrednie i przechod
 Przed wydaniem sprawdź prawdziwe wyniki skanu podatności i licencji, pochodzenie materiałów, integralność i hash artefaktu, uprawnienia registry i clean install. Sekrety publikacyjne nigdy nie mogą trafiać do niezaufanych PR.
 
 Powiązania: [zależności](../dependencies.md), [ADR](../adr/0003-supply-chain.md), [wydania](../releases.md).
+
+## MVP 1.0.0
+
+Pakiet używa biblioteki standardowej; budowanie używa setuptools i wheel. Silnik i modele Ollama są instalowane niezależnie i wymagają osobnej weryfikacji licencji, izolacji i wersji.

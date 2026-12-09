@@ -1,20 +1,13 @@
 # Prywatność i dane multimodalne
 
-**Status: PROPOSED / NOT_IMPLEMENTED.** Biblioteka nie wykonuje
-inferencji ani transportu. Tekst, obrazy, klatki wideo, audio i prompty
+**Pełny kontrakt dla danych rzeczywistych: PROPOSED / NOT_IMPLEMENTED.** MVP ogranicza się do jawnie oznaczonego materiału syntetycznego. Tekst, obrazy, klatki wideo, audio i prompty
 mogą zawierać dane osobowe lub wrażliwe. Nie umieszcza się danych osób
 badanych, nagrań, promptów ani sekretów w publicznych repozytoriach,
 PR, Issues, Pages i logach CI.
 
 ## Jawny brak zabezpieczeń w manifeście
 
-Aktualny `config/component.json` **nie zawiera** pól
-`data_classification` ani `network_egress`. Są to
-**niezaimplementowane mechanizmy kontroli**, a nie wartości domyślnie
-bezpieczne. Przed wdrożeniem pierwszego `providers` należy uzupełnić
-kontrakt manifestu i jego walidację; brak klasyfikacji lub reguły
-egress oznacza **DENY / NOT_CONFIGURED**, nie pozwolenie na inferencję
-lub przesyłanie danych.
+Manifest ogranicza `data_classification` do materiału syntetycznego i `network_egress` do 127.0.0.1. Kod wymaga jawnego potwierdzenia klasy, odrzuca zewnętrzny adres i nie wykonuje przekierowań. To deklaracja wywołującego, nie klasyfikator danych. Wszelkie dane rzeczywiste: **DENY / NOT_CONFIGURED**. Operator weryfikuje natywne ograniczenia sieciowe procesu serwera.
 
 ## Minimalny kontrakt przed uruchomieniem transportu
 
