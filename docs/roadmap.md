@@ -29,3 +29,7 @@ Jeżeli P04/P05 wystartuje, zacząć od jednego benchmarku obrazu/ROI i śladu d
 ### Kryterium odbioru
 
 Zapisać dokładne rewizje, polecenie i zakres faktycznie wykonanego testu. Walidacja sprzętu, zgoda na badanie i wydanie pozostają odrębnymi bramkami, jeśli dotyczą zadania.
+
+## MVP 1.0.0
+
+Zaimplementowano pierwsze typy i transport. Testy lokalnej ścieżki protokołu korzystają z zaślepki. Pozostaje walidacja w odizolowanym runtime z potwierdzonym odbiorcą na syntetycznej próbce.

@@ -4,12 +4,12 @@
   "type": "lib",
   "component_id": "lib-vlm",
   "display_name": "Unified Language and Vision Models Library",
-  "version": "0.1.0",
-  "release_status": "scaffold",
+  "version": "1.0.0",
+  "release_status": "development",
   "owner": "MatPomGit",
   "license_spdx": "Apache-2.0",
-  "language": "Python (planned)",
-  "distribution_kind": "unselected",
+  "language": "Python",
+  "distribution_kind": "python",
   "package_identifier": "lib_vlm",
   "source_paths": [
     "src/lib_vlm"
@@ -23,5 +23,11 @@
   "repository_url": "https://github.com/MatPomGit/lib-vlm",
   "documentation_url": "https://github.com/MatPomGit/lib-vlm#readme",
   "published_package_url": null,
-  "dependency_lockfiles": []
+  "dependency_lockfiles": [],
+  "data_classification": [
+    "synthetic"
+  ],
+  "network_egress": [
+    "127.0.0.1 (explicit local port only)"
+  ]
 }

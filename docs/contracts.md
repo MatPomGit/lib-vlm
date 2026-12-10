@@ -1,6 +1,6 @@
 # Planowany kontrakt inferencji
 
-**Status: PROPOSED, NOT_IMPLEMENTED.** `contracts/api.json` zachowuje `public_entrypoints: []`, ponieważ nie istnieją publiczne symbole programu. Opis stanowi specyfikację docelową, a nie działające SDK.
+**Wersja MVP 1.0.0:** `ModelRequest` przyjmuje identyfikator, model, tekst i jeden opcjonalny obraz. `LocalOllama.infer` zwraca `ModelResponse` albo sygnalizuje `InferenceError`. Limity i przykład znajdują się w [README](../README.md). Pozostałe typy poniżej opisują plan, nie bieżące API.
 
 ## Typy
 

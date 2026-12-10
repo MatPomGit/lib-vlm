@@ -19,8 +19,8 @@ def audit_contract(policy, threat, manifest, api):
                    "audio", "wideo", "network_egress", "DENY / NOT_CONFIGURED"):
         if marker not in threat:
             missing.append("threat marker: " + marker)
-    if api.get("public_entrypoints") != []:
-        missing.append("unexpected public runtime API in scaffold")
+    if set(api.get("public_entrypoints", [])) != {"lib_vlm.ModelRequest", "lib_vlm.ModelResponse", "lib_vlm.LocalOllama", "lib_vlm.InferenceError"}:
+        missing.append("unapproved runtime API")
     return missing
 
 
@@ -34,15 +34,17 @@ class PrivacyDesignTests(unittest.TestCase):
 
     def test_scaffold_privacy_and_threat_contract(self):
         self.assertEqual([], audit_contract(self.privacy, self.threat, self.manifest, self.api))
+        self.assertEqual(self.manifest.get("data_classification"), ["synthetic"])
+        self.assertEqual(self.manifest.get("network_egress"), ["127.0.0.1 (explicit local port only)"])
 
     def test_missing_egress_disclosure_is_regression(self):
         modified = self.privacy.replace("network_egress", "outbound_control")
-        errors = audit_contract(modified, self.threat, self.manifest, self.api)
+        errors = audit_contract(modified, self.threat, {}, self.api)
         self.assertIn("missing disclosure: network_egress", errors)
 
     def test_missing_data_classification_is_regression(self):
         modified = self.privacy.replace("data_classification", "classification_future")
-        errors = audit_contract(modified, self.threat, self.manifest, self.api)
+        errors = audit_contract(modified, self.threat, {}, self.api)
         self.assertIn("missing disclosure: data_classification", errors)
 
     def test_missing_deny_by_default_is_regression(self):
